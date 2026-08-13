@@ -1,0 +1,30 @@
+PYTHON
+
+Python is a high-level, interpreted programming language.
+Python is easy to learn and has simple syntax.
+Python is commonly used for web development, data science, artificial intelligence, and automation.
+
+
+FASTAPI
+
+FastAPI is a modern Python web framework.
+FastAPI is used to build APIs quickly.
+FastAPI uses Pydantic for data validation.
+FastAPI can automatically generate interactive API documentation.
+
+
+DOCKER
+
+Docker is a platform used to package and run applications in containers.
+A Docker image is a blueprint used to create containers.
+A Docker container is a running instance of an image.
+Docker helps applications run consistently across different environments.
+
+
+REACT
+
+React is a JavaScript library used to build user interfaces.
+React applications are made using components.
+Props are used to pass data from one component to another.
+useState is a React Hook used to manage state.
+useEffect is a React Hook used for side effects.

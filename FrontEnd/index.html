@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AskMyNotes</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #050505;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 7%;
+            border-bottom: 1px solid #3a2a08;
+            background: #080808;
+        }
+
+        .logo {
+            color: #f5c542;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .tagline {
+            color: #f5c542;
+            border: 1px solid #80651d;
+            padding: 10px 20px;
+            border-radius: 25px;
+        }
+
+        /* Main */
+        main {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 70px 0;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .hero h1 {
+            font-size: 65px;
+            color: #f5c542;
+            text-shadow: 0 0 25px rgba(245, 197, 66, 0.35);
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #bdbdbd;
+            font-size: 21px;
+        }
+
+        /* Question box */
+        .question-card {
+            border: 1px solid #80651d;
+            background: #0c0c0c;
+            padding: 30px;
+            border-radius: 22px;
+            box-shadow: 0 0 30px rgba(245, 197, 66, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #f5c542;
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 15px;
+        }
+
+        #question {
+            flex: 1;
+            background: #050505;
+            color: white;
+            border: 1px solid #80651d;
+            border-radius: 12px;
+            padding: 18px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        #question:focus {
+            border-color: #f5c542;
+            box-shadow: 0 0 12px rgba(245, 197, 66, 0.2);
+        }
+
+        #askButton {
+            background: linear-gradient(135deg, #f5c542, #c99516);
+            color: #080808;
+            border: none;
+            border-radius: 12px;
+            padding: 0 32px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #askButton:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(245, 197, 66, 0.35);
+        }
+
+        .examples {
+            margin-top: 18px;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .examples span {
+            color: #f5c542;
+        }
+
+        /* Answer */
+        .answer-card {
+            min-height: 300px;
+            border: 1px solid #33280e;
+            background: #0c0c0c;
+            border-radius: 22px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(245, 197, 66, 0.05);
+        }
+
+        #answer {
+            margin-top: 25px;
+            color: #ddd;
+            font-size: 17px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .empty-answer {
+            text-align: center;
+            margin-top: 65px;
+            color: #777;
+        }
+
+        .book {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        /* Loading */
+        .loading {
+            color: #f5c542 !important;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            border-top: 1px solid #241d0b;
+        }
+
+        footer span {
+            color: #f5c542;
+        }
+
+        /* Mobile */
+        @media (max-width: 700px) {
+
+            header {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .tagline {
+                display: none;
+            }
+
+            main {
+                padding: 45px 0;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .input-area {
+                flex-direction: column;
+            }
+
+            #askButton {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">📖 AskMyNotes</div>
+
+        <div class="tagline">
+            ✨ Ask. Learn. Grow.
+        </div>
+    </header>
+
+
+    <main>
+
+        <section class="hero">
+            <h1>AskMyNotes</h1>
+            <p>Your AI Study Companion</p>
+        </section>
+
+
+        <!-- Question -->
+        <section class="question-card">
+
+            <div class="section-title">
+                💬 Ask your question
+            </div>
+
+            <div class="input-area">
+
+                <input
+                    type="text"
+                    id="question"
+                    placeholder="Type your question here..."
+                >
+
+                <button id="askButton" onclick="askQuestion()">
+                    ➤ Ask
+                </button>
+
+            </div>
+
+            <div class="examples">
+                Example:
+                <span>What is React?</span> |
+                <span>Explain Docker</span> |
+                <span>What is FastAPI?</span>
+            </div>
+
+        </section>
+
+
+        <!-- Answer -->
+        <section class="answer-card">
+
+            <div class="section-title">
+                ✨ Answer
+            </div>
+
+            <div id="answer">
+
+                <div class="empty-answer">
+                    <div class="book">📖</div>
+
+                    <h3>Your answer will appear here</h3>
+
+                    <p>Ask a question to get started!</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        Made with <span>♥</span> by <span>AskMyNotes</span>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
